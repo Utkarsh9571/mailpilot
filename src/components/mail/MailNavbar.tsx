@@ -8,14 +8,6 @@ import { useMailStore } from "@/store/mailStore";
 import { Button } from "@/components/ui/button";
 import { useSession, signIn, signOut } from "next-auth/react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 export function MailNavbar() {
   const pathname = usePathname();
@@ -99,9 +91,9 @@ export function MailNavbar() {
       </nav>
 
       {/* User / Auth Details Footer */}
-      <div className="p-4 border-t border-zinc-800 bg-zinc-950/20">
+      <div className="p-4 border-t border-zinc-800 bg-zinc-950/20 space-y-2">
         {session?.user ? (
-          <div className="flex items-center justify-between">
+          <>
             <div className="flex items-center gap-3 min-w-0">
               <Avatar className="w-9 h-9 border border-zinc-800">
                 <AvatarImage src={session.user.image || ""} alt={session.user.name || "User"} />
@@ -118,30 +110,23 @@ export function MailNavbar() {
                 </span>
               </div>
             </div>
-            
-            <DropdownMenu>
-              <DropdownMenuTrigger className="flex h-8 w-8 items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg cursor-pointer transition-colors outline-none">
-                <span className="sr-only">Open menu</span>
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-                </svg>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 bg-zinc-900 border-zinc-800 text-zinc-300">
-                <DropdownMenuLabel className="text-zinc-400">Account Settings</DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-zinc-800" />
-                {isMockUser && (
-                  <div className="px-2 py-1.5 text-xs text-amber-500/90 bg-amber-500/15 rounded-md mx-1 mb-1 flex items-center gap-1.5">
-                    <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
-                    <span>Running in Mock Mode</span>
-                  </div>
-                )}
-                <DropdownMenuItem onClick={() => signOut()} className="text-rose-400 focus:text-rose-300 focus:bg-rose-500/10 cursor-pointer">
-                  <LogOut className="mr-2 h-4 w-4" />
-                  <span>Sign Out</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+
+            {isMockUser && (
+              <div className="px-2 py-1.5 text-xs text-amber-500/90 bg-amber-500/15 rounded-md flex items-center gap-1.5">
+                <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+                <span>Running in Mock Mode</span>
+              </div>
+            )}
+
+            <Button
+              onClick={() => signOut()}
+              variant="ghost"
+              className="w-full h-9 text-xs gap-2 text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 rounded-lg transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              Sign Out
+            </Button>
+          </>
         ) : (
           <Button
             onClick={() => signIn()}

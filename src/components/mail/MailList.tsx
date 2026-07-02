@@ -99,7 +99,7 @@ export function MailList() {
   };
 
   return (
-    <div className="flex flex-col flex-1 min-w-0 border-r border-zinc-800 bg-zinc-950/10">
+    <div className="flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden border-r border-zinc-800 bg-zinc-950/10">
       {/* Search Header */}
       <div className="h-16 px-4 border-b border-zinc-800 flex items-center justify-between gap-3 bg-zinc-950/20 backdrop-blur select-none">
         <div className="relative flex-1 max-w-md">
