@@ -94,7 +94,7 @@ export default function SentPage() {
 
         {/* 2-Column Listing + Detail */}
         <div className="flex flex-1 overflow-hidden">
-          <div className="w-105 flex shrink-0 flex-col overflow-hidden">
+          <div className="w-full md:w-105 flex shrink-0 flex-col overflow-hidden">
             <MailList />
           </div>
           <MailDetail />

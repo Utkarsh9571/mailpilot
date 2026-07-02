@@ -14,14 +14,19 @@ import {
   Download,
   Paperclip,
   Clock,
+  ArrowLeft,
 } from "lucide-react";
 
 export function MailDetail() {
-  const { selectedEmail } = useMailStore();
+  const { selectedEmail, setSelectedEmail } = useMailStore();
+
+  const handleBack = () => {
+    setSelectedEmail(null);
+  };
 
   if (!selectedEmail) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center text-zinc-500 bg-zinc-950/5 select-none">
+      <div className="hidden md:flex flex-1 flex-col items-center justify-center text-zinc-500 bg-zinc-950/5 select-none">
         <div className="w-16 h-16 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-650 shadow-inner mb-4 relative overflow-hidden">
           <div className="absolute inset-0 bg-linear-to-tr from-indigo-500/5 to-violet-500/5" />
           ✉️
@@ -61,10 +66,19 @@ export function MailDetail() {
   });
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 bg-zinc-950/20 backdrop-blur-sm overflow-hidden h-full">
+    <div className="fixed inset-0 z-40 md:static md:z-auto flex-1 flex flex-col min-w-0 bg-zinc-950 md:bg-zinc-950/20 backdrop-blur-sm overflow-hidden h-full">
       {/* Top Toolbar */}
-      <div className="h-16 px-6 border-b border-zinc-800 flex items-center justify-between shrink-0 bg-zinc-950/10">
+      <div className="h-16 px-4 md:px-6 border-b border-zinc-800 flex items-center justify-between shrink-0 bg-zinc-950/10">
         <div className="flex items-center gap-2">
+          {/* Mobile back button */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleBack}
+            className="md:hidden h-9 w-9 p-0 text-zinc-400 hover:text-white rounded-lg"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </Button>
           <Button
             variant="outline"
             size="sm"

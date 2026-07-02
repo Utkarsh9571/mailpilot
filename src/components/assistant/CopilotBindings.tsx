@@ -108,6 +108,26 @@ export function CopilotBindings() {
       { name: "body", type: "string", description: "The message contents of the email body" },
       { name: "cc", type: "string", description: "Comma-separated list of CC recipients" },
     ],
+    render: (props) => {
+      const { to, subject, body } = props.args;
+      return (
+        <div className="p-3 bg-zinc-950 border border-zinc-800 rounded-lg text-xs space-y-2 font-sans select-none my-1">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold text-indigo-400">📝 Composing Draft</span>
+            {props.status === "complete" ? (
+              <span className="px-1.5 py-0.5 rounded bg-green-500/10 text-green-400 text-[10px] font-mono">Completed</span>
+            ) : (
+              <span className="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 text-[10px] font-mono animate-pulse">Typing...</span>
+            )}
+          </div>
+          <div className="space-y-1">
+            <div><span className="text-zinc-500 font-mono">To:</span> <span className="text-zinc-200">{to || "..."}</span></div>
+            {subject && <div><span className="text-zinc-500 font-mono">Subject:</span> <span className="text-zinc-200 font-medium">{subject}</span></div>}
+            {body && <div className="text-zinc-400 line-clamp-2 mt-1 border-t border-zinc-900 pt-1 text-[11px] leading-relaxed italic">&quot;{body}&quot;</div>}
+          </div>
+        </div>
+      );
+    },
     handler: async ({ to, subject, body, cc }) => {
       composeEmail({ to, subject, body, cc });
     },
@@ -125,6 +145,25 @@ export function CopilotBindings() {
         defaultValue: true,
       },
     ],
+    render: (props) => {
+      return (
+        <div className="p-3 bg-zinc-950 border border-zinc-800 rounded-lg text-xs space-y-1 font-sans select-none my-1">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold text-indigo-400">✉️ Sending Message</span>
+            {props.status === "complete" ? (
+              <span className="text-green-400 font-semibold font-mono">Sent</span>
+            ) : (
+              <span className="text-zinc-500 animate-pulse font-mono">Awaiting Confirmation</span>
+            )}
+          </div>
+          <div className="text-zinc-400 text-[11px] pt-1">
+            {props.status === "complete" 
+              ? "✓ The email has been successfully dispatched." 
+              : "AI is waiting for draft confirmation/send execution."}
+          </div>
+        </div>
+      );
+    },
     handler: async ({ confirm }) => {
       await sendEmail({ confirm });
     },

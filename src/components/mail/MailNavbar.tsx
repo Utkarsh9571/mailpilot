@@ -43,7 +43,7 @@ export function MailNavbar() {
   const isMockUser = !(session as any)?.accessToken;
 
   return (
-    <aside className="w-64 border-r border-zinc-800 bg-zinc-950/40 backdrop-blur-md flex flex-col h-full text-zinc-300">
+    <aside className="hidden md:flex w-64 border-r border-zinc-800 bg-zinc-950/40 backdrop-blur-md flex-col h-full text-zinc-300">
       {/* Header / Brand */}
       <div className="h-16 border-b border-zinc-800 flex items-center px-6 gap-3">
         <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-indigo-500 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
